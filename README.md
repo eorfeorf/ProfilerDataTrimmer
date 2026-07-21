@@ -1,0 +1,101 @@
+# Profiler Data Trimmer
+
+[Japanese](README-ja.md)
+
+Profiler Data Trimmer is an Editor-only Unity Package Manager (UPM) package for
+keeping an interactively selected frame range from the current Unity Profiler
+capture.
+
+> [!IMPORTANT]
+> This is an early preview tested with Unity 6000.0.31f1. It accesses
+> undocumented, non-public Unity Editor and Profiler APIs through reflection.
+> Unity does not guarantee these APIs, and any Editor update, including a patch
+> release, can break the package or change its behavior. This is an independent
+> third-party project and is not affiliated with, endorsed by, or supported by
+> Unity Technologies. Review the Unity terms that apply to you before use, and
+> keep the original `.data` capture when the data matters.
+
+## Features
+
+- Adds an editing toggle directly to the Unity Profiler toolbar.
+- Draws draggable start and end boundaries over the Profiler chart.
+- Keeps one contiguous frame range and reloads it into the Profiler.
+- Runs entirely in the Editor and adds nothing to player builds.
+
+## Requirements
+
+- Unity 6000.0.31f1 or a later 6000.0 patch release
+- A Profiler capture recorded or loaded in the Unity Editor
+
+## Installation
+
+To install `v0.1.0`, open Unity Package Manager, select **Add package from git
+URL**, and enter:
+
+```text
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0
+```
+
+To follow the development branch, use:
+
+```text
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer
+```
+
+The equivalent `Packages/manifest.json` entry is:
+
+```json
+"com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0"
+```
+
+## Usage
+
+1. Open **Window > Analysis > Profiler** and record or load a capture.
+2. Select **Trim** in the Profiler toolbar.
+3. Drag the two range boundaries over the chart.
+4. Select **Apply** to retain the selected frames.
+
+While editing, **Apply** and **Cancel** appear next to **Trim**. Select
+**Cancel**, or turn off **Trim**, to discard the selection and restore the
+previous recording state. See the
+[package documentation](Packages/com.github.eorfeorf.profiler-data-trimmer/Documentation~/profiler-data-trimmer.md)
+for data-handling details, limitations, and troubleshooting.
+
+## Compatibility
+
+| Package | Unity Editor | Status |
+| --- | --- | --- |
+| 0.1.0 | 6000.0.31f1 | Tested preview |
+| 0.1.0 | Later 6000.0 patch releases | Not verified |
+| 0.1.0 | Other versions | Unsupported |
+
+Because the package uses non-public Profiler APIs, support is intentionally
+limited to explicitly tested Unity versions.
+
+## Development
+
+The repository is a Unity development project. The distributable package lives
+at `Packages/com.github.eorfeorf.profiler-data-trimmer` and can be installed
+from that subdirectory through the Git URL above.
+
+For bugs and feature requests, use [GitHub Issues](https://github.com/eorfeorf/ProfilerDataTrimmer/issues).
+
+## Disclaimer
+
+The package is provided **as is**, without warranties or guarantees of
+compatibility, reliability, data integrity, accuracy, or fitness for a
+particular purpose. Use it at your own risk and independently validate every
+trimmed capture before relying on it.
+
+To the maximum extent permitted by applicable law, the authors and contributors
+are not liable for loss or corruption of Profiler or project data, inaccurate
+profiling conclusions, workflow interruption, compatibility failures, or any
+direct, indirect, incidental, special, or consequential damages arising from
+use of the package. Users are solely responsible for backups and for determining
+whether their use complies with applicable Unity license terms and other legal
+or contractual requirements. Nothing in this repository is legal advice or a
+representation that Unity has authorized the non-public API integration.
+
+## License
+
+Profiler Data Trimmer is available under the [MIT License](LICENSE).

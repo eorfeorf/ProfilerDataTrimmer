@@ -1,0 +1,8 @@
+{
+  "name": "ProfilerDataTrimmer.Editor",
+  "rootNamespace": "ProfilerDataTrimmer.Editor",
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}

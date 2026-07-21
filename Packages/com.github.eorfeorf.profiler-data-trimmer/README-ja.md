@@ -1,0 +1,81 @@
+# Profiler Data Trimmer
+
+[English](README.md)
+
+Unity Profilerへ対話的なフレーム範囲編集モードを追加する、Editor専用のUnity
+パッケージです。Profilerチャート上で範囲を選択し、現在読み込まれているキャプチャーに
+そのフレームだけを残します。
+
+> [!IMPORTANT]
+> 本パッケージはUnity 6000.0.31f1で検証した早期プレビュー版です。Reflectionを介して、
+> 文書化されていないUnity EditorおよびProfilerの非公開APIへアクセスします。
+> UnityはこれらのAPIを保証しておらず、パッチリリースを含むEditorの更新によって、
+> パッケージが動作しなくなったり挙動が変わったりする可能性があります。
+> 本パッケージは独立したサードパーティープロジェクトであり、Unity Technologiesとの
+> 提携、同社による推奨、または同社によるサポートを受けていません。使用前に自身へ
+> 適用されるUnityの規約を確認し、重要なデータを扱う場合は元の`.data`キャプチャーを
+> 必ず保存してください。
+
+## 動作要件
+
+- Unity 6000.0.31f1、またはそれ以降の6000.0系パッチリリース
+- Unity Editor（RuntimeまたはPlayer用のコンポーネントは含まれません）
+
+## インストール
+
+`v0.1.0`をインストールするには、Unity Package Managerで**Add package from git
+URL**を選択し、次のURLを入力します。
+
+```text
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0
+```
+
+対応する`Packages/manifest.json`の記述は次のとおりです。
+
+```json
+"com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0"
+```
+
+開発ブランチを意図的に追従する場合に限り、末尾の`#v0.1.0`を省略してください。
+
+## 使用方法
+
+1. **Window > Analysis > Profiler**を開き、キャプチャーを記録または読み込みます。
+2. Profilerツールバーの**Trim**を選択します。
+3. 開始・終了ハンドルをドラッグして、残すフレームを選択します。
+4. **Apply**を選択し、選択範囲だけを含むキャプチャーを再読み込みします。
+
+編集中は**Trim**の横に**Apply**と**Cancel**が表示されます。
+**Cancel**を選択するか**Trim**をオフにすると、選択を破棄して編集前の録画状態を
+復元します。範囲の編集中は録画が一時停止します。
+
+## 開発
+
+このリポジトリでは、パッケージが
+`Packages/com.github.eorfeorf.profiler-data-trimmer`に埋め込まれているため、
+ローカルのmanifestへの追加は不要です。
+
+## ドキュメント
+
+詳しい動作、制限事項、トラブルシューティングについては、
+[`Documentation~/profiler-data-trimmer.md`](Documentation~/profiler-data-trimmer.md)
+を参照してください。
+
+## 免責事項
+
+本パッケージは、互換性、信頼性、データの完全性、正確性、特定目的への適合性を
+保証しません。使用は自己責任で行い、トリミングしたすべてのキャプチャーを利用前に
+確認してください。
+
+適用法令で認められる最大限の範囲において、作者およびコントリビューターは、
+Profilerデータまたはプロジェクトデータの消失・破損、不正確なプロファイリング結果、
+作業の中断、互換性の問題、ならびに本パッケージの使用から生じる直接的、間接的、
+付随的、特別、または結果的な損害について責任を負いません。バックアップの作成、
+ならびに自身の利用が適用されるUnityライセンス条項、その他の法的要件または契約上の
+要件に準拠しているかの判断は、利用者のみの責任です。本パッケージの内容は法的助言を
+構成するものではなく、非公開APIとの統合についてUnityが許可したことを表明するもの
+でもありません。
+
+## ライセンス
+
+MIT。詳細は[LICENSE.md](LICENSE.md)を参照してください。

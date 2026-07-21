@@ -1,0 +1,14 @@
+{
+  "name": "ProfilerDataTrimmer.Editor.Tests",
+  "rootNamespace": "ProfilerDataTrimmer.Editor.Tests",
+  "references": [
+    "ProfilerDataTrimmer.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

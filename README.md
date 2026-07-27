@@ -7,7 +7,7 @@ keeping an interactively selected frame range from the current Unity Profiler
 capture.
 
 > [!IMPORTANT]
-> This is an early preview tested with Unity 6000.0.31f1. It accesses
+> This is an early preview tested with Unity 6000.3.20f1. It accesses
 > undocumented, non-public Unity Editor and Profiler APIs through reflection.
 > Unity does not guarantee these APIs, and any Editor update, including a patch
 > release, can break the package or change its behavior. This is an independent
@@ -24,19 +24,19 @@ capture.
 
 ## Requirements
 
-- Unity 6000.0.31f1 or a later 6000.0 patch release
+- Unity 6000.3.20f1 or a later 6000.3 patch release
 - A Profiler capture recorded or loaded in the Unity Editor
 
 ## Installation
 
-To install `v0.1.0`, open Unity Package Manager, select **Add package from git
-URL**, and enter:
+To install `v0.1.0` for Unity 6000.0.31f1, open Unity Package Manager, select
+**Add package from git URL**, and enter:
 
 ```text
 https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0
 ```
 
-To follow the development branch, use:
+For Unity 6000.3.20f1, follow the development branch:
 
 ```text
 https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer
@@ -65,9 +65,11 @@ for data-handling details, limitations, and troubleshooting.
 
 | Package | Unity Editor | Status |
 | --- | --- | --- |
+| Development branch | 6000.3.20f1 | Tested preview |
+| Development branch | Later 6000.3 patch releases | Not verified |
 | 0.1.0 | 6000.0.31f1 | Tested preview |
 | 0.1.0 | Later 6000.0 patch releases | Not verified |
-| 0.1.0 | Other versions | Unsupported |
+| Any | Other versions | Unsupported |
 
 Because the package uses non-public Profiler APIs, support is intentionally
 limited to explicitly tested Unity versions.

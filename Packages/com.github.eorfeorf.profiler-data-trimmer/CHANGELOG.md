@@ -7,6 +7,15 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+- EditMode compatibility checks for the required non-public Profiler API
+  members and Profiler window UI containers.
+
+### Changed
+
+- Raised the minimum supported Unity Editor version to 6000.3.20f1.
+
 ### Removed
 
 - The separate Cancel action from the Profiler toolbar. Turning off Trim still

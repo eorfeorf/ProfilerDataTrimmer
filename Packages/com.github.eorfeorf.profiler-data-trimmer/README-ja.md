@@ -7,7 +7,7 @@ Unity Profilerへ対話的なフレーム範囲編集モードを追加する、
 そのフレームだけを残します。
 
 > [!IMPORTANT]
-> 本パッケージはUnity 6000.0.31f1で検証した早期プレビュー版です。Reflectionを介して、
+> 本パッケージはUnity 6000.3.20f1で検証した早期プレビュー版です。Reflectionを介して、
 > 文書化されていないUnity EditorおよびProfilerの非公開APIへアクセスします。
 > UnityはこれらのAPIを保証しておらず、パッチリリースを含むEditorの更新によって、
 > パッケージが動作しなくなったり挙動が変わったりする可能性があります。
@@ -18,13 +18,13 @@ Unity Profilerへ対話的なフレーム範囲編集モードを追加する、
 
 ## 動作要件
 
-- Unity 6000.0.31f1、またはそれ以降の6000.0系パッチリリース
+- Unity 6000.3.20f1、またはそれ以降の6000.3系パッチリリース
 - Unity Editor（RuntimeまたはPlayer用のコンポーネントは含まれません）
 
 ## インストール
 
-`v0.1.0`をインストールするには、Unity Package Managerで**Add package from git
-URL**を選択し、次のURLを入力します。
+Unity 6000.0.31f1向けの`v0.1.0`をインストールするには、Unity Package Managerで
+**Add package from git URL**を選択し、次のURLを入力します。
 
 ```text
 https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0
@@ -36,7 +36,7 @@ https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eo
 "com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0"
 ```
 
-開発ブランチを意図的に追従する場合に限り、末尾の`#v0.1.0`を省略してください。
+Unity 6000.3.20f1では、末尾の`#v0.1.0`を省略して開発ブランチを使用してください。
 
 ## 使用方法
 

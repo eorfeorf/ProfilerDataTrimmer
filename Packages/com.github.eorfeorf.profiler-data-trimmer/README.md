@@ -7,7 +7,7 @@ to the Unity Profiler. Select a range on the Profiler chart and keep only those
 frames in the currently loaded capture.
 
 > [!IMPORTANT]
-> This is an early preview tested with Unity 6000.0.31f1. It accesses
+> This is an early preview tested with Unity 6000.3.20f1. It accesses
 > undocumented, non-public Unity Editor and Profiler APIs through reflection.
 > Unity does not guarantee these APIs, and any Editor update, including a patch
 > release, can break the package or change its behavior. This is an independent
@@ -17,13 +17,13 @@ frames in the currently loaded capture.
 
 ## Requirements
 
-- Unity 6000.0.31f1 or a later 6000.0 patch release
+- Unity 6000.3.20f1 or a later 6000.3 patch release
 - Unity Editor (the package has no runtime/player component)
 
 ## Installation
 
-To install `v0.1.0`, in Unity Package Manager choose **Add package from git
-URL** and enter:
+To install `v0.1.0` for Unity 6000.0.31f1, in Unity Package Manager choose
+**Add package from git URL** and enter:
 
 ```text
 https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0
@@ -35,7 +35,7 @@ The equivalent `Packages/manifest.json` entry is:
 "com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0"
 ```
 
-Omit `#v0.1.0` only when intentionally following the development branch.
+For Unity 6000.3.20f1, omit `#v0.1.0` to follow the development branch.
 
 ## Usage
 

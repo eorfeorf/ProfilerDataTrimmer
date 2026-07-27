@@ -10,7 +10,7 @@ namespace ProfilerDataTrimmer.Editor
 {
     internal static class UnityProfilerApi
     {
-        private const string SupportedUnityVersionPrefix = "6000.0.";
+        private const string SupportedUnityVersionPrefix = "6000.3.";
 
         private static bool _initializationAttempted;
         private static string _initializationError;

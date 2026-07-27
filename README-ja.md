@@ -6,7 +6,7 @@ Profiler Data Trimmerは、Unity Profilerで対話的に選択したフレーム
 現在のキャプチャーに残す、Editor専用のUnity Package Manager（UPM）パッケージです。
 
 > [!IMPORTANT]
-> 本パッケージはUnity 6000.0.31f1で検証した早期プレビュー版です。Reflectionを介して、
+> 本パッケージはUnity 6000.3.20f1で検証した早期プレビュー版です。Reflectionを介して、
 > 文書化されていないUnity EditorおよびProfilerの非公開APIへアクセスします。
 > UnityはこれらのAPIを保証しておらず、パッチリリースを含むEditorの更新によって、
 > パッケージが動作しなくなったり挙動が変わったりする可能性があります。
@@ -24,19 +24,19 @@ Profiler Data Trimmerは、Unity Profilerで対話的に選択したフレーム
 
 ## 動作要件
 
-- Unity 6000.0.31f1、またはそれ以降の6000.0系パッチリリース
+- Unity 6000.3.20f1、またはそれ以降の6000.3系パッチリリース
 - Unity Editorで記録または読み込んだProfilerキャプチャー
 
 ## インストール
 
-`v0.1.0`をインストールするには、Unity Package Managerで**Add package from git
-URL**を選択し、次のURLを入力します。
+Unity 6000.0.31f1向けの`v0.1.0`をインストールするには、Unity Package Managerで
+**Add package from git URL**を選択し、次のURLを入力します。
 
 ```text
 https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0
 ```
 
-開発ブランチを使用する場合は、次のURLを入力します。
+Unity 6000.3.20f1では、次のURLで開発ブランチを使用します。
 
 ```text
 https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer
@@ -65,9 +65,11 @@ https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eo
 
 | パッケージ | Unity Editor | 状態 |
 | --- | --- | --- |
+| 開発ブランチ | 6000.3.20f1 | 検証済みプレビュー |
+| 開発ブランチ | それ以降の6000.3系パッチ | 未検証 |
 | 0.1.0 | 6000.0.31f1 | 検証済みプレビュー |
 | 0.1.0 | それ以降の6000.0系パッチ | 未検証 |
-| 0.1.0 | その他のバージョン | 非対応 |
+| すべて | その他のバージョン | 非対応 |
 
 非公開のProfiler APIを使用しているため、サポート対象は明示的に検証したUnity
 バージョンに限定されます。

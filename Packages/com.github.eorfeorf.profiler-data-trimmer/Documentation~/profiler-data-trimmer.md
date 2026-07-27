@@ -32,7 +32,7 @@ independent copy of important profiling data while this package is in preview.
 
 ## Compatibility and limitations
 
-- Tested Unity version: 6000.0.31f1. Later 6000.0 patch releases are allowed by
+- Tested Unity version: 6000.3.20f1. Later 6000.3 patch releases are allowed by
   the package manifest but have not been verified.
 - Editor-only; there is no runtime API.
 - Only a single contiguous frame range can be retained.

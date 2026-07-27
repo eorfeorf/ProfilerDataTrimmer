@@ -56,5 +56,19 @@ namespace ProfilerDataTrimmer.Editor.Tests
                     100),
                 Is.EqualTo(200f));
         }
+
+        [Test]
+        public void CalculateGraphRect_UsesCurrentContainerWidth()
+        {
+            var staleChartRect = new Rect(180f, 0f, 620f, 100f);
+
+            var graphRect = ProfilerWindowTrimmerBridge.CalculateGraphRect(
+                staleChartRect,
+                new Rect(0f, 0f, 1200f, 300f));
+
+            Assert.That(graphRect.x, Is.EqualTo(180f));
+            Assert.That(graphRect.xMax, Is.EqualTo(1200f));
+            Assert.That(graphRect.height, Is.EqualTo(300f));
+        }
     }
 }

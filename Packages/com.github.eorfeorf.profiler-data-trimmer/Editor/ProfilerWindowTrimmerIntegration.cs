@@ -159,6 +159,8 @@ namespace ProfilerDataTrimmer.Editor
 
             _toolbarContainer.onGUIHandler = DrawToolbar;
             _chartsContainer.onGUIHandler = DrawCharts;
+            _chartsContainer.RegisterCallback<GeometryChangedEvent>(
+                OnChartsGeometryChanged);
         }
 
         public bool RequiresRemoval =>
@@ -206,6 +208,8 @@ namespace ProfilerDataTrimmer.Editor
             _disposed = true;
             ReleaseSelectionControl();
             RestoreRecordingState();
+            _chartsContainer?.UnregisterCallback<GeometryChangedEvent>(
+                OnChartsGeometryChanged);
 
             if (_toolbarContainer != null
                 && _toolbarContainer.onGUIHandler == DrawToolbar)
@@ -297,6 +301,14 @@ namespace ProfilerDataTrimmer.Editor
 
             ClampSelectionToVisibleFrames();
             DrawSelectionOverlay();
+        }
+
+        private void OnChartsGeometryChanged(GeometryChangedEvent geometryChangedEvent)
+        {
+            if (_editing)
+            {
+                _chartsContainer.MarkDirtyRepaint();
+            }
         }
 
         private void SetEditing(bool editing)
@@ -577,13 +589,23 @@ namespace ProfilerDataTrimmer.Editor
                     continue;
                 }
 
-                _graphRect = new Rect(
-                    Mathf.Max(ChartSideWidth, chartRect.x),
-                    0f,
-                    chartRect.width,
-                    _chartsContainer.contentRect.height);
+                _graphRect = CalculateGraphRect(
+                    chartRect,
+                    _chartsContainer.contentRect);
                 return;
             }
+        }
+
+        internal static Rect CalculateGraphRect(
+            Rect chartRect,
+            Rect chartsContentRect)
+        {
+            var graphX = Mathf.Max(ChartSideWidth, chartRect.x);
+            return new Rect(
+                graphX,
+                0f,
+                Mathf.Max(0f, chartsContentRect.width - graphX),
+                chartsContentRect.height);
         }
 
         private void ClampSelectionToVisibleFrames()

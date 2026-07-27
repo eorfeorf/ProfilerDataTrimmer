@@ -70,5 +70,23 @@ namespace ProfilerDataTrimmer.Editor.Tests
             Assert.That(graphRect.xMax, Is.EqualTo(1200f));
             Assert.That(graphRect.height, Is.EqualTo(300f));
         }
+
+        [Test]
+        public void CalculateBoundaryLineRect_KeepsEdgeLinesInsideGraph()
+        {
+            var graphRect = new Rect(180f, 0f, 1020f, 300f);
+
+            var startLineRect =
+                ProfilerWindowTrimmerBridge.CalculateBoundaryLineRect(
+                    graphRect.xMin,
+                    graphRect);
+            var endLineRect =
+                ProfilerWindowTrimmerBridge.CalculateBoundaryLineRect(
+                    graphRect.xMax,
+                    graphRect);
+
+            Assert.That(startLineRect.xMin, Is.EqualTo(graphRect.xMin));
+            Assert.That(endLineRect.xMax, Is.EqualTo(graphRect.xMax));
+        }
     }
 }

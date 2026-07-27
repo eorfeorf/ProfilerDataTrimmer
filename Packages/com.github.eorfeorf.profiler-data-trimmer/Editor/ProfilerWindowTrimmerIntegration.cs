@@ -484,18 +484,10 @@ namespace ProfilerDataTrimmer.Editor
                 shadeColor);
 
             EditorGUI.DrawRect(
-                new Rect(
-                    startBoundaryX - (SelectionLineWidth * 0.5f),
-                    selectionRect.y,
-                    SelectionLineWidth,
-                    selectionRect.height),
+                CalculateBoundaryLineRect(startBoundaryX, selectionRect),
                 lineColor);
             EditorGUI.DrawRect(
-                new Rect(
-                    endBoundaryX - (SelectionLineWidth * 0.5f),
-                    selectionRect.y,
-                    SelectionLineWidth,
-                    selectionRect.height),
+                CalculateBoundaryLineRect(endBoundaryX, selectionRect),
                 lineColor);
 
             DrawBoundaryLabel(
@@ -606,6 +598,23 @@ namespace ProfilerDataTrimmer.Editor
                 0f,
                 Mathf.Max(0f, chartsContentRect.width - graphX),
                 chartsContentRect.height);
+        }
+
+        internal static Rect CalculateBoundaryLineRect(
+            float boundaryX,
+            Rect selectionRect)
+        {
+            var lineWidth = Mathf.Min(
+                SelectionLineWidth,
+                selectionRect.width);
+            return new Rect(
+                Mathf.Clamp(
+                    boundaryX - (lineWidth * 0.5f),
+                    selectionRect.xMin,
+                    selectionRect.xMax - lineWidth),
+                selectionRect.y,
+                lineWidth,
+                selectionRect.height);
         }
 
         private void ClampSelectionToVisibleFrames()

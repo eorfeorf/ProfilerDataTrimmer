@@ -55,9 +55,9 @@ https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eo
 3. チャート上の2つの範囲境界をドラッグします。
 4. **Apply**を選択し、選択したフレームだけを残します。
 
-編集中は**Trim**の横に**Apply**と**Cancel**が表示されます。
-**Cancel**を選択するか**Trim**をオフにすると、選択を破棄して編集前の録画状態を
-復元します。データの取り扱い、制限事項、トラブルシューティングについては、
+編集中は**Trim**の横に**Apply**が表示されます。適用前に**Trim**をオフにすると、
+選択を破棄して編集前の録画状態を復元します。データの取り扱い、制限事項、
+トラブルシューティングについては、
 [パッケージドキュメント](Packages/com.github.eorfeorf.profiler-data-trimmer/Documentation~/profiler-data-trimmer.md)
 を参照してください。
 

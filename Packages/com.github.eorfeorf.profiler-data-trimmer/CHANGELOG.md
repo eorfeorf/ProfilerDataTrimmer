@@ -7,6 +7,11 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Removed
+
+- The separate Cancel action from the Profiler toolbar. Turning off Trim still
+  discards the selection and restores the previous recording state.
+
 ## [0.1.0] - 2026-07-22
 
 ### Fixed

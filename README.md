@@ -55,9 +55,9 @@ The equivalent `Packages/manifest.json` entry is:
 3. Drag the two range boundaries over the chart.
 4. Select **Apply** to retain the selected frames.
 
-While editing, **Apply** and **Cancel** appear next to **Trim**. Select
-**Cancel**, or turn off **Trim**, to discard the selection and restore the
-previous recording state. See the
+While editing, **Apply** appears next to **Trim**. Turn off **Trim** before
+applying to discard the selection and restore the previous recording state.
+See the
 [package documentation](Packages/com.github.eorfeorf.profiler-data-trimmer/Documentation~/profiler-data-trimmer.md)
 for data-handling details, limitations, and troubleshooting.
 

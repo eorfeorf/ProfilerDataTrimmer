@@ -44,9 +44,9 @@ Omit `#v0.1.0` only when intentionally following the development branch.
 3. Drag the start and end handles over the chart.
 4. Select **Apply** to reload the capture with only that range.
 
-While editing, **Apply** and **Cancel** appear next to **Trim**. Select
-**Cancel**, or turn off **Trim**, to discard the selection and restore the
-previous recording state. Recording is paused while the range is being edited.
+While editing, **Apply** appears next to **Trim**. Turn off **Trim** before
+applying to discard the selection and restore the previous recording state.
+Recording is paused while the range is being edited.
 
 ## Development
 

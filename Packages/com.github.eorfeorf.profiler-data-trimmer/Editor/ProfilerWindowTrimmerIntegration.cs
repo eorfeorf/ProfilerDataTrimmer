@@ -124,7 +124,6 @@ namespace ProfilerDataTrimmer.Editor
         private const float ToolbarButtonGap = 1f;
         private const float TrimButtonWidth = 38f;
         private const float ApplyButtonWidth = 40f;
-        private const float CancelButtonWidth = 50f;
         private const float HandleHitWidth = 10f;
         private const float SelectionLineWidth = 2f;
 
@@ -144,7 +143,7 @@ namespace ProfilerDataTrimmer.Editor
         private bool _editing;
         private bool _applyScheduled;
         private bool _wasRecordingBeforeEdit;
-        private bool _restoreRecordingOnCancel;
+        private bool _shouldRestoreRecording;
         private bool _disposed;
 
         private ProfilerWindowTrimmerBridge(
@@ -206,7 +205,7 @@ namespace ProfilerDataTrimmer.Editor
 
             _disposed = true;
             ReleaseSelectionControl();
-            RestoreRecordingAfterCancel();
+            RestoreRecordingState();
 
             if (_toolbarContainer != null
                 && _toolbarContainer.onGUIHandler == DrawToolbar)
@@ -241,20 +240,21 @@ namespace ProfilerDataTrimmer.Editor
                 editRect.y,
                 ApplyButtonWidth,
                 editRect.height);
-            var cancelRect = new Rect(
-                applyRect.xMax + ToolbarButtonGap,
-                editRect.y,
-                CancelButtonWidth,
-                editRect.height);
 
             var hasFrames = ProfilerDriver.firstFrameIndex >= 0
                 && ProfilerDriver.lastFrameIndex >= ProfilerDriver.firstFrameIndex;
-            using (new EditorGUI.DisabledScope(!hasFrames || _applyScheduled))
+            var isRecording = ProfilerDriver.enabled;
+            using (new EditorGUI.DisabledScope(
+                       !hasFrames || isRecording || _applyScheduled))
             {
                 var newEditing = GUI.Toggle(
                     editRect,
                     _editing,
-                    new GUIContent("Trim", "Select the Profiler data range to keep"),
+                    new GUIContent(
+                        "Trim",
+                        isRecording
+                            ? "Stop recording before selecting the Profiler data range to keep"
+                            : "Select the Profiler data range to keep"),
                     EditorStyles.toolbarButton);
                 if (newEditing != _editing)
                 {
@@ -275,15 +275,6 @@ namespace ProfilerDataTrimmer.Editor
                         EditorStyles.toolbarButton))
                 {
                     ScheduleApply();
-                    GUIUtility.ExitGUI();
-                }
-
-                if (GUI.Button(
-                        cancelRect,
-                        new GUIContent("Cancel", "Discard the selected range and restore the previous recording state"),
-                        EditorStyles.toolbarButton))
-                {
-                    CancelEditing();
                     GUIUtility.ExitGUI();
                 }
             }
@@ -321,13 +312,13 @@ namespace ProfilerDataTrimmer.Editor
             if (_editing)
             {
                 _wasRecordingBeforeEdit = ProfilerDriver.enabled;
-                _restoreRecordingOnCancel = true;
+                _shouldRestoreRecording = true;
                 ProfilerDriver.enabled = false;
                 InitializeSelection();
             }
             else
             {
-                RestoreRecordingAfterCancel();
+                RestoreRecordingState();
             }
 
             _toolbarContainer.MarkDirtyRepaint();
@@ -338,16 +329,6 @@ namespace ProfilerDataTrimmer.Editor
         {
             var firstVisibleFrame = GetFirstVisibleFrame();
             _selection.Initialize(firstVisibleFrame, ProfilerDriver.lastFrameIndex);
-        }
-
-        private void CancelEditing()
-        {
-            if (!_editing || _applyScheduled)
-            {
-                return;
-            }
-
-            SetEditing(false);
         }
 
         private void HandleSelectionEvents()
@@ -725,7 +706,7 @@ namespace ProfilerDataTrimmer.Editor
                 }
 
                 _editing = false;
-                _restoreRecordingOnCancel = false;
+                _shouldRestoreRecording = false;
                 _selection.Initialize(
                     ProfilerDriver.firstFrameIndex,
                     ProfilerDriver.lastFrameIndex);
@@ -771,14 +752,14 @@ namespace ProfilerDataTrimmer.Editor
             }
         }
 
-        private void RestoreRecordingAfterCancel()
+        private void RestoreRecordingState()
         {
-            if (!_restoreRecordingOnCancel)
+            if (!_shouldRestoreRecording)
             {
                 return;
             }
 
-            _restoreRecordingOnCancel = false;
+            _shouldRestoreRecording = false;
             ProfilerDriver.enabled = _wasRecordingBeforeEdit;
         }
     }

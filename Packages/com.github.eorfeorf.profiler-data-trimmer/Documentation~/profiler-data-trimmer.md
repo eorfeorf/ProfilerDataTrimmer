@@ -15,10 +15,10 @@ code or assets to player builds.
 2. Record profiling data or load a `.data` capture.
 3. Select **Trim** to enter editing mode. Recording pauses while editing.
 4. Drag either boundary handle to select the frames to retain.
-5. Select **Apply** to apply the range, or **Cancel** to discard the selection
-   and restore the previous recording state.
+5. Select **Apply** to apply the range.
 
-Turning off **Trim** before applying has the same effect as **Cancel**.
+Turn off **Trim** before applying to discard the selection and restore the
+previous recording state.
 
 ## Data handling
 

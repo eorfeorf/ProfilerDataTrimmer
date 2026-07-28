@@ -29,24 +29,32 @@ Profiler Data Trimmerは、Unity Profilerで対話的に選択したフレーム
 
 ## インストール
 
-Unity 6000.0.31f1向けの`v0.1.0`をインストールするには、Unity Package Managerで
+`main`ブランチの最新スクリプトを取得するには、Unity Package Managerで
 **Add package from git URL**を選択し、次のURLを入力します。
 
 ```text
-https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main
 ```
 
-Unity 6000.3.20f1では、次のURLで開発ブランチを使用します。
-
-```text
-https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer
-```
+`path`には、リポジトリルートからの相対パスで、パッケージの`package.json`
+マニフェストを含むフォルダーを指定します。
 
 対応する`Packages/manifest.json`の記述は次のとおりです。
 
 ```json
-"com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0"
+"com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main"
 ```
+
+再現性を優先してUnity 6000.0.31f1向けの`v0.1.0`を固定する場合は、次のURLを使用します。
+
+```text
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0
+```
+
+`main` URLはブランチ指定のため、コミットされた最新スクリプトを取得します。
+再現性を優先する場合は、タグ付きURLを使用してください。
+既存プロジェクトが古いコミットをロックしている場合は、Package Managerで同じ`main`
+URLを再入力すると、Git依存関係を更新できます。
 
 ## 使用方法
 

@@ -29,24 +29,32 @@ capture.
 
 ## Installation
 
-To install `v0.1.0` for Unity 6000.0.31f1, open Unity Package Manager, select
-**Add package from git URL**, and enter:
+To follow the latest scripts on the `main` branch, open Unity Package Manager,
+select **Add package from git URL**, and enter:
 
 ```text
-https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main
 ```
 
-For Unity 6000.3.20f1, follow the development branch:
-
-```text
-https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer
-```
+The `path` value is relative to the repository root and points to the folder
+that contains the package's `package.json` manifest.
 
 The equivalent `Packages/manifest.json` entry is:
 
 ```json
-"com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=/Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0"
+"com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main"
 ```
+
+For a reproducible, pinned install of `v0.1.0` for Unity 6000.0.31f1, use:
+
+```text
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0
+```
+
+The `main` URL is branch-based, so it follows the latest committed scripts;
+the tagged URL remains available when reproducibility is more important.
+If an existing project is still locked to an older commit, submit the same
+`main` URL again in Package Manager to refresh the Git dependency.
 
 ## Usage
 

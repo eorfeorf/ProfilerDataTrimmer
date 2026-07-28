@@ -583,9 +583,30 @@ namespace ProfilerDataTrimmer.Editor
 
                 _graphRect = CalculateGraphRect(
                     chartRect,
-                    _chartsContainer.contentRect);
+                    GetChartsViewportRect());
                 return;
             }
+        }
+
+        private Rect GetChartsViewportRect()
+        {
+            var verticalScrollbar = GUI.skin.verticalScrollbar;
+            var scrollbarWidth = verticalScrollbar.fixedWidth
+                + verticalScrollbar.padding.horizontal;
+            return CalculateChartsViewportRect(
+                _chartsContainer.contentRect,
+                scrollbarWidth);
+        }
+
+        internal static Rect CalculateChartsViewportRect(
+            Rect chartsContentRect,
+            float verticalScrollbarWidth)
+        {
+            chartsContentRect.width = Mathf.Max(
+                0f,
+                chartsContentRect.width
+                - Mathf.Max(0f, verticalScrollbarWidth));
+            return chartsContentRect;
         }
 
         internal static Rect CalculateGraphRect(
@@ -593,11 +614,19 @@ namespace ProfilerDataTrimmer.Editor
             Rect chartsContentRect)
         {
             var graphX = Mathf.Max(ChartSideWidth, chartRect.x);
+            var graphY = Mathf.Clamp(
+                chartRect.y,
+                chartsContentRect.yMin,
+                chartsContentRect.yMax);
+            var graphBottom = Mathf.Clamp(
+                chartRect.yMax,
+                graphY,
+                chartsContentRect.yMax);
             return new Rect(
                 graphX,
-                0f,
-                Mathf.Max(0f, chartsContentRect.width - graphX),
-                chartsContentRect.height);
+                graphY,
+                Mathf.Max(0f, chartsContentRect.xMax - graphX),
+                Mathf.Max(0f, graphBottom - graphY));
         }
 
         internal static Rect CalculateBoundaryLineRect(

@@ -60,7 +60,7 @@ namespace ProfilerDataTrimmer.Editor.Tests
         [Test]
         public void CalculateGraphRect_UsesCurrentContainerWidth()
         {
-            var staleChartRect = new Rect(180f, 0f, 620f, 100f);
+            var staleChartRect = new Rect(180f, 42f, 620f, 100f);
 
             var graphRect = ProfilerWindowTrimmerBridge.CalculateGraphRect(
                 staleChartRect,
@@ -68,7 +68,42 @@ namespace ProfilerDataTrimmer.Editor.Tests
 
             Assert.That(graphRect.x, Is.EqualTo(180f));
             Assert.That(graphRect.xMax, Is.EqualTo(1200f));
-            Assert.That(graphRect.height, Is.EqualTo(300f));
+            Assert.That(graphRect.y, Is.EqualTo(42f));
+            Assert.That(graphRect.height, Is.EqualTo(100f));
+        }
+
+        [Test]
+        public void CalculateGraphRect_ClampsChartVerticalBoundsToContainer()
+        {
+            var graphRect = ProfilerWindowTrimmerBridge.CalculateGraphRect(
+                new Rect(180f, -20f, 620f, 360f),
+                new Rect(0f, 0f, 1200f, 300f));
+
+            Assert.That(graphRect.yMin, Is.EqualTo(0f));
+            Assert.That(graphRect.yMax, Is.EqualTo(300f));
+        }
+
+        [Test]
+        public void EndBoundaryLine_StaysLeftOfLegacyScrollBar()
+        {
+            var viewportRect =
+                ProfilerWindowTrimmerBridge.CalculateChartsViewportRect(
+                    new Rect(0f, 0f, 1267f, 383f),
+                    14f);
+            var graphRect = ProfilerWindowTrimmerBridge.CalculateGraphRect(
+                new Rect(180f, 42f, 620f, 100f),
+                viewportRect);
+            var endLineRect =
+                ProfilerWindowTrimmerBridge.CalculateBoundaryLineRect(
+                    graphRect.xMax,
+                    graphRect);
+
+            Assert.That(viewportRect.x, Is.EqualTo(0f));
+            Assert.That(viewportRect.y, Is.EqualTo(0f));
+            Assert.That(viewportRect.width, Is.EqualTo(1253f));
+            Assert.That(viewportRect.height, Is.EqualTo(383f));
+            Assert.That(graphRect.xMax, Is.EqualTo(1253f));
+            Assert.That(endLineRect.xMax, Is.EqualTo(1253f));
         }
 
         [Test]

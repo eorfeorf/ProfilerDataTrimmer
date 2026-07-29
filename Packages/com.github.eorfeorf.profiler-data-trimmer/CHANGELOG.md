@@ -7,14 +7,27 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-07-29
+
 ### Added
 
 - EditMode compatibility checks for the required non-public Profiler API
   members and Profiler window UI containers.
+- An animated workflow demo in the repository README.
 
 ### Changed
 
 - Raised the minimum supported Unity Editor version to 6000.3.20f1.
+- Disabled Trim while the Profiler is recording.
+- Documented both the latest `main` branch URL and the reproducible tagged
+  installation URL.
+
+### Fixed
+
+- Kept the Trim selection overlay aligned with the active chart while the
+  Profiler window is resized.
+- Kept start and end boundary lines inside the chart viewport and out of the
+  Highlights area, details view, and scrollbars.
 
 ### Removed
 

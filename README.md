@@ -6,8 +6,15 @@ Profiler Data Trimmer is an Editor-only Unity Package Manager (UPM) package for
 keeping an interactively selected frame range from the current Unity Profiler
 capture.
 
+## Demo
+
+![Profiler Data Trimmer demo showing Trim selection and Apply](Documentation~/media/profiler-data-trimmer-demo.gif)
+
+The demo shows the complete workflow: select **Trim**, drag the start and end
+boundaries, and select **Apply**.
+
 > [!IMPORTANT]
-> This is an early preview tested with Unity 6000.3.20f1. It accesses
+> Version 1.0.0 is tested with Unity 6000.3.20f1. The package accesses
 > undocumented, non-public Unity Editor and Profiler APIs through reflection.
 > Unity does not guarantee these APIs, and any Editor update, including a patch
 > release, can break the package or change its behavior. This is an independent
@@ -45,10 +52,10 @@ The equivalent `Packages/manifest.json` entry is:
 "com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main"
 ```
 
-For a reproducible, pinned install of `v0.1.0` for Unity 6000.0.31f1, use:
+For a reproducible, pinned install of `v1.0.0` for Unity 6000.3.20f1, use:
 
 ```text
-https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#v1.0.0
 ```
 
 The `main` URL is branch-based, so it follows the latest committed scripts;
@@ -73,10 +80,9 @@ for data-handling details, limitations, and troubleshooting.
 
 | Package | Unity Editor | Status |
 | --- | --- | --- |
-| Development branch | 6000.3.20f1 | Tested preview |
-| Development branch | Later 6000.3 patch releases | Not verified |
-| 0.1.0 | 6000.0.31f1 | Tested preview |
-| 0.1.0 | Later 6000.0 patch releases | Not verified |
+| 1.0.0 | 6000.3.20f1 | Tested |
+| 1.0.0 | Later 6000.3 patch releases | Not verified |
+| 0.1.0 | 6000.0.31f1 | Legacy release; tested |
 | Any | Other versions | Unsupported |
 
 Because the package uses non-public Profiler APIs, support is intentionally

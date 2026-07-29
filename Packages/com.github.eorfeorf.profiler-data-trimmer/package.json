@@ -1,6 +1,6 @@
 {
   "name": "com.github.eorfeorf.profiler-data-trimmer",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "displayName": "Profiler Data Trimmer",
   "description": "Adds interactive frame-range trimming to the Unity Profiler window.",
   "unity": "6000.3",

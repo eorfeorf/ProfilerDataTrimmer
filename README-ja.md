@@ -5,8 +5,15 @@
 Profiler Data Trimmerは、Unity Profilerで対話的に選択したフレーム範囲だけを
 現在のキャプチャーに残す、Editor専用のUnity Package Manager（UPM）パッケージです。
 
+## デモ
+
+![Trimによる範囲選択とApplyを示すProfiler Data Trimmerの操作デモ](Documentation~/media/profiler-data-trimmer-demo.gif)
+
+**Trim**を選択し、開始・終了境界をドラッグして**Apply**を選択するまでの操作を
+確認できます。
+
 > [!IMPORTANT]
-> 本パッケージはUnity 6000.3.20f1で検証した早期プレビュー版です。Reflectionを介して、
+> v1.0.0はUnity 6000.3.20f1で検証済みです。本パッケージはReflectionを介して、
 > 文書化されていないUnity EditorおよびProfilerの非公開APIへアクセスします。
 > UnityはこれらのAPIを保証しておらず、パッチリリースを含むEditorの更新によって、
 > パッケージが動作しなくなったり挙動が変わったりする可能性があります。
@@ -45,10 +52,10 @@ https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eor
 "com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main"
 ```
 
-再現性を優先してUnity 6000.0.31f1向けの`v0.1.0`を固定する場合は、次のURLを使用します。
+再現性を優先してUnity 6000.3.20f1向けの`v1.0.0`を固定する場合は、次のURLを使用します。
 
 ```text
-https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#v1.0.0
 ```
 
 `main` URLはブランチ指定のため、コミットされた最新スクリプトを取得します。
@@ -73,10 +80,9 @@ URLを再入力すると、Git依存関係を更新できます。
 
 | パッケージ | Unity Editor | 状態 |
 | --- | --- | --- |
-| 開発ブランチ | 6000.3.20f1 | 検証済みプレビュー |
-| 開発ブランチ | それ以降の6000.3系パッチ | 未検証 |
-| 0.1.0 | 6000.0.31f1 | 検証済みプレビュー |
-| 0.1.0 | それ以降の6000.0系パッチ | 未検証 |
+| 1.0.0 | 6000.3.20f1 | 検証済み |
+| 1.0.0 | それ以降の6000.3系パッチ | 未検証 |
+| 0.1.0 | 6000.0.31f1 | 旧版（検証済み） |
 | すべて | その他のバージョン | 非対応 |
 
 非公開のProfiler APIを使用しているため、サポート対象は明示的に検証したUnity

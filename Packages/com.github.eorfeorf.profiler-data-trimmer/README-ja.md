@@ -7,7 +7,7 @@ Unity Profilerへ対話的なフレーム範囲編集モードを追加する、
 そのフレームだけを残します。
 
 > [!IMPORTANT]
-> 本パッケージはUnity 6000.3.20f1で検証した早期プレビュー版です。Reflectionを介して、
+> v1.0.0はUnity 6000.3.20f1で検証済みです。本パッケージはReflectionを介して、
 > 文書化されていないUnity EditorおよびProfilerの非公開APIへアクセスします。
 > UnityはこれらのAPIを保証しておらず、パッチリリースを含むEditorの更新によって、
 > パッケージが動作しなくなったり挙動が変わったりする可能性があります。
@@ -39,10 +39,10 @@ https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eor
 "com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main"
 ```
 
-再現性を優先してUnity 6000.0.31f1向けの`v0.1.0`を固定する場合は、次のURLを使用します。
+再現性を優先してUnity 6000.3.20f1向けの`v1.0.0`を固定する場合は、次のURLを使用します。
 
 ```text
-https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#v0.1.0
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#v1.0.0
 ```
 
 `main` URLはブランチ指定のため、コミットされた最新スクリプトを取得します。

@@ -28,7 +28,8 @@ Profiler state, and then loads the result back into the Profiler window.
 Temporary files are removed after the operation.
 
 The original source capture on disk is not overwritten. Nevertheless, keep an
-independent copy of important profiling data while this package is in preview.
+independent copy of important profiling data because the package relies on
+non-public Profiler APIs.
 
 ## Compatibility and limitations
 

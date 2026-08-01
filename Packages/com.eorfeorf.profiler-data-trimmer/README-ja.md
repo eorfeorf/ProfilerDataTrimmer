@@ -27,7 +27,7 @@ Unity Profilerへ対話的なフレーム範囲編集モードを追加する、
 **Add package from git URL**を選択し、次のURLを入力します。
 
 ```text
-https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.eorfeorf.profiler-data-trimmer#main
 ```
 
 `path`には、リポジトリルートからの相対パスで、パッケージの`package.json`
@@ -36,19 +36,26 @@ https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eor
 対応する`Packages/manifest.json`の記述は次のとおりです。
 
 ```json
-"com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main"
+"com.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.eorfeorf.profiler-data-trimmer#main"
 ```
 
-再現性を優先してUnity 6000.3.20f1向けの`v1.0.0`を固定する場合は、次のURLを使用します。
+公開済みの`v1.0.0`は以前のパッケージIDを使用しています。Unity 6000.3.20f1向けの
+この旧リリースを再現性のために固定する場合は、次のURLを使用します。
 
 ```text
 https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#v1.0.0
 ```
 
 `main` URLはブランチ指定のため、コミットされた最新スクリプトを取得します。
-再現性を優先する場合は、タグ付きURLを使用してください。
+再現性を優先する場合は、旧IDのタグ付きURLを使用してください。
 既存プロジェクトが古いコミットをロックしている場合は、Package Managerで同じ`main`
 URLを再入力すると、Git依存関係を更新できます。
+
+Unityは`com.github.eorfeorf.profiler-data-trimmer`と
+`com.eorfeorf.profiler-data-trimmer`を別のパッケージとして扱います。`v1.0.0`から
+移行する場合は、先に旧依存関係を削除してから新しい`main` URLを追加してください。
+これにより、両方のパッケージIDと重複するEditorアセンブリが同時に読み込まれるのを
+防止できます。
 
 ## 使用方法
 
@@ -63,14 +70,13 @@ URLを再入力すると、Git依存関係を更新できます。
 ## 開発
 
 このリポジトリでは、パッケージが
-`Packages/com.github.eorfeorf.profiler-data-trimmer`に埋め込まれているため、
+`Packages/com.eorfeorf.profiler-data-trimmer`に埋め込まれているため、
 ローカルのmanifestへの追加は不要です。
 
 ## ドキュメント
 
-詳しい動作、制限事項、トラブルシューティングについては、
-[`Documentation~/profiler-data-trimmer.md`](Documentation~/profiler-data-trimmer.md)
-を参照してください。
+実装の詳細、使用するUnity API、データの取り扱い、安全設計については、
+[技術解説](Documentation~/technical-explanation-ja.html)を参照してください。
 
 ## 免責事項
 

@@ -1,13 +1,13 @@
 {
-  "name": "com.github.eorfeorf.profiler-data-trimmer",
+  "name": "com.eorfeorf.profiler-data-trimmer",
   "version": "1.0.0",
   "displayName": "Profiler Data Trimmer",
   "description": "Adds interactive frame-range trimming to the Unity Profiler window.",
   "unity": "6000.3",
   "unityRelease": "20f1",
   "documentationUrl": "https://github.com/eorfeorf/ProfilerDataTrimmer#readme",
-  "changelogUrl": "https://github.com/eorfeorf/ProfilerDataTrimmer/blob/main/Packages/com.github.eorfeorf.profiler-data-trimmer/CHANGELOG.md",
-  "licensesUrl": "https://github.com/eorfeorf/ProfilerDataTrimmer/blob/main/Packages/com.github.eorfeorf.profiler-data-trimmer/LICENSE.md",
+  "changelogUrl": "https://github.com/eorfeorf/ProfilerDataTrimmer/blob/main/Packages/com.eorfeorf.profiler-data-trimmer/CHANGELOG.md",
+  "licensesUrl": "https://github.com/eorfeorf/ProfilerDataTrimmer/blob/main/Packages/com.eorfeorf.profiler-data-trimmer/LICENSE.md",
   "license": "MIT",
   "author": {
     "name": "eorfeorf",

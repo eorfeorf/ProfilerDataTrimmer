@@ -40,7 +40,7 @@ To follow the latest scripts on the `main` branch, open Unity Package Manager,
 select **Add package from git URL**, and enter:
 
 ```text
-https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.eorfeorf.profiler-data-trimmer#main
 ```
 
 The `path` value is relative to the repository root and points to the folder
@@ -49,19 +49,25 @@ that contains the package's `package.json` manifest.
 The equivalent `Packages/manifest.json` entry is:
 
 ```json
-"com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main"
+"com.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.eorfeorf.profiler-data-trimmer#main"
 ```
 
-For a reproducible, pinned install of `v1.0.0` for Unity 6000.3.20f1, use:
+The published `v1.0.0` release uses the previous package ID. For a reproducible,
+pinned install of that legacy release for Unity 6000.3.20f1, use:
 
 ```text
 https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#v1.0.0
 ```
 
 The `main` URL is branch-based, so it follows the latest committed scripts;
-the tagged URL remains available when reproducibility is more important.
+the legacy tagged URL remains available when reproducibility is more important.
 If an existing project is still locked to an older commit, submit the same
 `main` URL again in Package Manager to refresh the Git dependency.
+
+Unity treats `com.github.eorfeorf.profiler-data-trimmer` and
+`com.eorfeorf.profiler-data-trimmer` as different packages. Before migrating
+from `v1.0.0`, remove the old dependency and then add the new `main` URL. This
+avoids loading both package identities and their duplicate Editor assembly.
 
 ## Usage
 
@@ -73,8 +79,8 @@ If an existing project is still locked to an older commit, submit the same
 While editing, **Apply** appears next to **Trim**. Turn off **Trim** before
 applying to discard the selection and restore the previous recording state.
 See the
-[package documentation](Packages/com.github.eorfeorf.profiler-data-trimmer/Documentation~/profiler-data-trimmer.md)
-for data-handling details, limitations, and troubleshooting.
+[Japanese technical explanation](Packages/com.eorfeorf.profiler-data-trimmer/Documentation~/technical-explanation-ja.html)
+for implementation details, data handling, and safeguards.
 
 ## Compatibility
 
@@ -91,7 +97,7 @@ limited to explicitly tested Unity versions.
 ## Development
 
 The repository is a Unity development project. The distributable package lives
-at `Packages/com.github.eorfeorf.profiler-data-trimmer` and can be installed
+at `Packages/com.eorfeorf.profiler-data-trimmer` and can be installed
 from that subdirectory through the Git URL above.
 
 For bugs and feature requests, use [GitHub Issues](https://github.com/eorfeorf/ProfilerDataTrimmer/issues).

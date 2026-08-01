@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "com.github.eorfeorf.profiler-data-trimmer": {
-      "version": "file:com.github.eorfeorf.profiler-data-trimmer",
+    "com.eorfeorf.profiler-data-trimmer": {
+      "version": "file:com.eorfeorf.profiler-data-trimmer",
       "depth": 0,
       "source": "embedded",
       "dependencies": {}

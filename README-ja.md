@@ -40,7 +40,7 @@ Profiler Data Trimmerは、Unity Profilerで対話的に選択したフレーム
 **Add package from git URL**を選択し、次のURLを入力します。
 
 ```text
-https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.eorfeorf.profiler-data-trimmer#main
 ```
 
 `path`には、リポジトリルートからの相対パスで、パッケージの`package.json`
@@ -49,19 +49,26 @@ https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eor
 対応する`Packages/manifest.json`の記述は次のとおりです。
 
 ```json
-"com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main"
+"com.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.eorfeorf.profiler-data-trimmer#main"
 ```
 
-再現性を優先してUnity 6000.3.20f1向けの`v1.0.0`を固定する場合は、次のURLを使用します。
+公開済みの`v1.0.0`は以前のパッケージIDを使用しています。Unity 6000.3.20f1向けの
+この旧リリースを再現性のために固定する場合は、次のURLを使用します。
 
 ```text
 https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#v1.0.0
 ```
 
 `main` URLはブランチ指定のため、コミットされた最新スクリプトを取得します。
-再現性を優先する場合は、タグ付きURLを使用してください。
+再現性を優先する場合は、旧IDのタグ付きURLを使用してください。
 既存プロジェクトが古いコミットをロックしている場合は、Package Managerで同じ`main`
 URLを再入力すると、Git依存関係を更新できます。
+
+Unityは`com.github.eorfeorf.profiler-data-trimmer`と
+`com.eorfeorf.profiler-data-trimmer`を別のパッケージとして扱います。`v1.0.0`から
+移行する場合は、先に旧依存関係を削除してから新しい`main` URLを追加してください。
+これにより、両方のパッケージIDと重複するEditorアセンブリが同時に読み込まれるのを
+防止できます。
 
 ## 使用方法
 
@@ -71,9 +78,9 @@ URLを再入力すると、Git依存関係を更新できます。
 4. **Apply**を選択し、選択したフレームだけを残します。
 
 編集中は**Trim**の横に**Apply**が表示されます。適用前に**Trim**をオフにすると、
-選択を破棄して編集前の録画状態を復元します。データの取り扱い、制限事項、
-トラブルシューティングについては、
-[パッケージドキュメント](Packages/com.github.eorfeorf.profiler-data-trimmer/Documentation~/profiler-data-trimmer.md)
+選択を破棄して編集前の録画状態を復元します。実装の詳細、データの取り扱い、
+安全設計については、
+[技術解説](Packages/com.eorfeorf.profiler-data-trimmer/Documentation~/technical-explanation-ja.html)
 を参照してください。
 
 ## 互換性
@@ -91,7 +98,7 @@ URLを再入力すると、Git依存関係を更新できます。
 ## 開発
 
 このリポジトリはUnity開発プロジェクトです。配布対象のパッケージは
-`Packages/com.github.eorfeorf.profiler-data-trimmer`にあり、上記のGit URLから
+`Packages/com.eorfeorf.profiler-data-trimmer`にあり、上記のGit URLから
 このサブディレクトリを指定してインストールできます。
 
 不具合や機能要望は[GitHub Issues](https://github.com/eorfeorf/ProfilerDataTrimmer/issues)で

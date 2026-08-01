@@ -26,7 +26,7 @@ To follow the latest scripts on the `main` branch, in Unity Package Manager
 choose **Add package from git URL** and enter:
 
 ```text
-https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.eorfeorf.profiler-data-trimmer#main
 ```
 
 The `path` value is relative to the repository root and points to the folder
@@ -35,19 +35,25 @@ that contains the package's `package.json` manifest.
 The equivalent `Packages/manifest.json` entry is:
 
 ```json
-"com.github.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#main"
+"com.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.eorfeorf.profiler-data-trimmer#main"
 ```
 
-For a reproducible, pinned install of `v1.0.0` for Unity 6000.3.20f1, use:
+The published `v1.0.0` release uses the previous package ID. For a reproducible,
+pinned install of that legacy release for Unity 6000.3.20f1, use:
 
 ```text
 https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#v1.0.0
 ```
 
 The `main` URL is branch-based, so it follows the latest committed scripts;
-the tagged URL remains available when reproducibility is more important.
+the legacy tagged URL remains available when reproducibility is more important.
 If an existing project is still locked to an older commit, submit the same
 `main` URL again in Package Manager to refresh the Git dependency.
+
+Unity treats `com.github.eorfeorf.profiler-data-trimmer` and
+`com.eorfeorf.profiler-data-trimmer` as different packages. Before migrating
+from `v1.0.0`, remove the old dependency and then add the new `main` URL. This
+avoids loading both package identities and their duplicate Editor assembly.
 
 ## Usage
 
@@ -63,13 +69,13 @@ Recording is paused while the range is being edited.
 ## Development
 
 This repository embeds the package at
-`Packages/com.github.eorfeorf.profiler-data-trimmer`, so no local manifest entry
+`Packages/com.eorfeorf.profiler-data-trimmer`, so no local manifest entry
 is required.
 
 ## Documentation
 
-Detailed behavior, limitations, and troubleshooting are documented in
-[`Documentation~/profiler-data-trimmer.md`](Documentation~/profiler-data-trimmer.md).
+Implementation details, Unity APIs, data handling, and safeguards are documented
+in the [Japanese technical explanation](Documentation~/technical-explanation-ja.html).
 
 ## Disclaimer
 

@@ -38,22 +38,22 @@ The equivalent `Packages/manifest.json` entry is:
 "com.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.eorfeorf.profiler-data-trimmer#main"
 ```
 
-The published `v1.0.0` release uses the previous package ID. For a reproducible,
-pinned install of that legacy release for Unity 6000.3.20f1, use:
+For a reproducible, pinned install of `v1.0.0` for Unity 6000.3.20f1, use:
 
 ```text
-https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#v1.0.0
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.eorfeorf.profiler-data-trimmer#v1.0.0
 ```
 
 The `main` URL is branch-based, so it follows the latest committed scripts;
-the legacy tagged URL remains available when reproducibility is more important.
+the tagged URL remains available when reproducibility is more important.
 If an existing project is still locked to an older commit, submit the same
 `main` URL again in Package Manager to refresh the Git dependency.
 
-Unity treats `com.github.eorfeorf.profiler-data-trimmer` and
-`com.eorfeorf.profiler-data-trimmer` as different packages. Before migrating
-from `v1.0.0`, remove the old dependency and then add the new `main` URL. This
-avoids loading both package identities and their duplicate Editor assembly.
+The package ID was refreshed from `com.github.eorfeorf.profiler-data-trimmer`
+to `com.eorfeorf.profiler-data-trimmer`. Unity treats them as different
+packages. If an existing project installed the previous ID, remove that
+dependency before adding the new `main` or `v1.0.0` URL. This avoids loading
+both package identities and their duplicate Editor assembly.
 
 ## Usage
 

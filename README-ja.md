@@ -52,23 +52,23 @@ https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.eorfeorf.p
 "com.eorfeorf.profiler-data-trimmer": "https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.eorfeorf.profiler-data-trimmer#main"
 ```
 
-公開済みの`v1.0.0`は以前のパッケージIDを使用しています。Unity 6000.3.20f1向けの
-この旧リリースを再現性のために固定する場合は、次のURLを使用します。
+Unity 6000.3.20f1向けの`v1.0.0`を再現性のために固定する場合は、次のURLを
+使用します。
 
 ```text
-https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.github.eorfeorf.profiler-data-trimmer#v1.0.0
+https://github.com/eorfeorf/ProfilerDataTrimmer.git?path=Packages/com.eorfeorf.profiler-data-trimmer#v1.0.0
 ```
 
 `main` URLはブランチ指定のため、コミットされた最新スクリプトを取得します。
-再現性を優先する場合は、旧IDのタグ付きURLを使用してください。
+再現性を優先する場合は、タグ付きURLを使用してください。
 既存プロジェクトが古いコミットをロックしている場合は、Package Managerで同じ`main`
 URLを再入力すると、Git依存関係を更新できます。
 
-Unityは`com.github.eorfeorf.profiler-data-trimmer`と
-`com.eorfeorf.profiler-data-trimmer`を別のパッケージとして扱います。`v1.0.0`から
-移行する場合は、先に旧依存関係を削除してから新しい`main` URLを追加してください。
-これにより、両方のパッケージIDと重複するEditorアセンブリが同時に読み込まれるのを
-防止できます。
+パッケージIDは`com.github.eorfeorf.profiler-data-trimmer`から
+`com.eorfeorf.profiler-data-trimmer`へ刷新されました。Unityは両者を別のパッケージ
+として扱います。既存プロジェクトへ以前のIDをインストールしている場合は、その依存
+関係を削除してから新しい`main`または`v1.0.0` URLを追加してください。これにより、
+両方のパッケージIDと重複するEditorアセンブリが同時に読み込まれるのを防止できます。
 
 ## 使用方法
 

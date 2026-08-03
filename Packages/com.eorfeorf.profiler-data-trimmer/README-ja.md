@@ -73,11 +73,6 @@ URLを再入力すると、Git依存関係を更新できます。
 `Packages/com.eorfeorf.profiler-data-trimmer`に埋め込まれているため、
 ローカルのmanifestへの追加は不要です。
 
-## ドキュメント
-
-実装の詳細、使用するUnity API、データの取り扱い、安全設計については、
-[技術解説](Documentation~/technical-explanation-ja.html)を参照してください。
-
 ## 免責事項
 
 本パッケージは、互換性、信頼性、データの完全性、正確性、特定目的への適合性を

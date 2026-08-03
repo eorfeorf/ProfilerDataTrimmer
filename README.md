@@ -79,7 +79,7 @@ both package identities and their duplicate Editor assembly.
 While editing, **Apply** appears next to **Trim**. Turn off **Trim** before
 applying to discard the selection and restore the previous recording state.
 See the
-[Japanese technical explanation](Packages/com.eorfeorf.profiler-data-trimmer/Documentation~/technical-explanation-ja.html)
+[Japanese technical explanation](Documentation~/technical-explanation-ja.html)
 for implementation details, data handling, and safeguards.
 
 ## Compatibility

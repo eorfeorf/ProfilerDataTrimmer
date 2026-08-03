@@ -72,11 +72,6 @@ This repository embeds the package at
 `Packages/com.eorfeorf.profiler-data-trimmer`, so no local manifest entry
 is required.
 
-## Documentation
-
-Implementation details, Unity APIs, data handling, and safeguards are documented
-in the [Japanese technical explanation](Documentation~/technical-explanation-ja.html).
-
 ## Disclaimer
 
 The package is provided **as is**, without warranties or guarantees of

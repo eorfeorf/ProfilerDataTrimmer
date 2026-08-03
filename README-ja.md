@@ -78,10 +78,9 @@ URLを再入力すると、Git依存関係を更新できます。
 4. **Apply**を選択し、選択したフレームだけを残します。
 
 編集中は**Trim**の横に**Apply**が表示されます。適用前に**Trim**をオフにすると、
-選択を破棄して編集前の録画状態を復元します。実装の詳細、データの取り扱い、
-安全設計については、
-[技術解説](Packages/com.eorfeorf.profiler-data-trimmer/Documentation~/technical-explanation-ja.html)
-を参照してください。
+選択を破棄して編集前の録画状態を復元します。
+実装の詳細、データの取り扱い、安全設計については、
+[技術解説](Documentation~/technical-explanation-ja.html)を参照してください。
 
 ## 互換性
 

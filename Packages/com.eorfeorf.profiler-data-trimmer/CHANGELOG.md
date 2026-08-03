@@ -14,8 +14,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - EditMode compatibility checks for the required non-public Profiler API
   members and Profiler window UI containers.
 - An animated workflow demo in the repository README.
-- A Japanese HTML technical explanation covering the implementation, Unity
-  APIs, data handling, and safeguards.
+- A Japanese HTML technical explanation in the repository documentation.
 
 ### Changed
 
@@ -39,8 +38,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Removed
 
-- The Markdown package documentation in favor of the Japanese HTML technical
-  explanation.
+- The Markdown package documentation in favor of the repository-hosted
+  Japanese HTML technical explanation.
 - The separate Cancel action from the Profiler toolbar. Turning off Trim still
   discards the selection and restores the previous recording state.
 
